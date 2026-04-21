@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indomie Jumbo Rendang – Cita Rasa Nusantara</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red:     #C8102E;
+      --red-dark:#8B0A1E;
+      --gold:    #E8B84B;
+      --gold-lt: #F5D98A;
+      --cream:   #FFF8EE;
+      --dark:    #1A0A00;
+      --gray:    #5A4A3A;
+      --white:   #FFFFFF;
+      --shadow:  0 8px 32px rgba(200,16,46,0.15);
+      --radius:  18px;
+      --transition: 0.35s cubic-bezier(.4,0,.2,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Outfit', sans-serif; background: var(--cream); color: var(--dark); overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 99px; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center; gap: 1rem;
+      padding: 1rem 5%;
+      background: rgba(255,248,238,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(200,16,46,0.1);
+      transition: box-shadow var(--transition);
+    }
+    nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.1); }
+    .nav-logo { font-family:'Playfair Display',serif; font-weight:900; font-size:1.4rem; color:var(--red); }
+    .nav-logo span { color:var(--gold); }
+    .nav-links { display:flex; justify-content:center; gap:2.5rem; list-style:none; }
+    .nav-links a { font-weight:500; font-size:0.9rem; color:var(--gray); position:relative; transition:color var(--transition); }
+    .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px; background:var(--red); transition:width var(--transition); }
+    .nav-links a:hover { color:var(--red); }
+    .nav-links a:hover::after { width:100%; }
+    .btn-nav { background:var(--red); color:var(--white); padding:0.55rem 1.4rem; border-radius:99px; font-weight:600; font-size:0.88rem; border:none; cursor:pointer; transition:background var(--transition),transform var(--transition); }
+    .btn-nav:hover { background:var(--red-dark); transform:translateY(-1px); }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+    .hamburger span { display:block; width:24px; height:2px; background:var(--red); border-radius:99px; transition:var(--transition); }
+    .hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity:0; }
+    .hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+    .mobile-menu { display:none; position:fixed; inset:0; background:var(--cream); z-index:99; flex-direction:column; align-items:center; justify-content:center; gap:2rem; }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a { font-size:1.4rem; font-weight:600; color:var(--dark); }
+    .mobile-menu a:hover { color:var(--red); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height:100vh; padding-top:80px;
+      display:grid; grid-template-columns:1fr 1fr;
+      align-items:center; gap:2rem; padding-inline:5%;
+      position:relative; overflow:hidden;
+    }
+    #hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 70% 70% at 80% 50%,rgba(232,184,75,0.18) 0%,transparent 70%); pointer-events:none; }
+    .hero-text { animation:fadeUp 0.9s ease both; }
+    .hero-badge { display:inline-flex; align-items:center; gap:0.5rem; background:rgba(200,16,46,0.1); color:var(--red); border:1px solid rgba(200,16,46,0.25); padding:0.35rem 0.9rem; border-radius:99px; font-size:0.82rem; font-weight:600; letter-spacing:0.05em; margin-bottom:1.2rem; }
+    .hero-badge .dot { width:7px; height:7px; background:var(--red); border-radius:50%; animation:pulse 1.6s infinite; }
+    h1 { font-family:'Playfair Display',serif; font-size:clamp(2.8rem,5vw,4.8rem); font-weight:900; line-height:1.05; }
+    h1 em { color:var(--red); font-style:normal; }
+    h1 .gold { color:var(--gold); font-style:normal; }
+    .hero-desc { margin-top:1.2rem; font-size:1.05rem; color:var(--gray); line-height:1.7; max-width:460px; }
+    .hero-cta { margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap; align-items:center; }
+    .hero-stats { margin-top:2.5rem; display:flex; gap:2.5rem; }
+    .stat-num { font-family:'Playfair Display',serif; font-size:1.9rem; font-weight:900; }
+    .stat-num span { color:var(--red); }
+    .stat-label { font-size:0.8rem; color:var(--gray); margin-top:0.1rem; }
+    .hero-img { position:relative; display:flex; align-items:center; justify-content:center; animation:fadeUp 0.9s 0.2s ease both; }
+    .bowl-wrap { position:relative; width:clamp(280px,40vw,480px); height:clamp(280px,40vw,480px); }
+    .bowl-bg { position:absolute; inset:0; background:radial-gradient(circle,var(--gold-lt) 30%,var(--gold) 70%,transparent 100%); border-radius:50%; animation:rotateBg 12s linear infinite; opacity:0.4; }
+    .bowl-emoji { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:clamp(100px,15vw,180px); animation:float 3.5s ease-in-out infinite; filter:drop-shadow(0 20px 40px rgba(200,16,46,0.3)); }
+    .badge-float { position:absolute; background:var(--white); border-radius:var(--radius); padding:0.75rem 1rem; box-shadow:var(--shadow); font-size:0.85rem; font-weight:600; display:flex; align-items:center; gap:0.5rem; animation:floatBadge 3s ease-in-out infinite; }
+    .badge-float.b1 { top:10%; left:-5%; animation-delay:0s; }
+    .badge-float.b2 { bottom:20%; right:-5%; animation-delay:1s; }
+    .badge-float.b3 { top:55%; left:-10%; animation-delay:0.5s; }
+    .badge-float .icon { font-size:1.3rem; }
+
+    /* ── BUTTONS ── */
+    .btn-primary { background:var(--red); color:var(--white); padding:0.85rem 2rem; border-radius:99px; font-weight:600; font-size:0.95rem; border:none; cursor:pointer; position:relative; overflow:hidden; transition:transform var(--transition),box-shadow var(--transition); box-shadow:0 6px 20px rgba(200,16,46,0.35); }
+    .btn-primary::after { content:''; position:absolute; inset:0; background:rgba(255,255,255,0.15); transform:translateX(-100%) skewX(-15deg); transition:transform 0.4s ease; }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(200,16,46,0.45); }
+    .btn-primary:hover::after { transform:translateX(150%) skewX(-15deg); }
+    .btn-primary:active { transform:scale(0.97); }
+    .btn-outline { background:transparent; color:var(--dark); padding:0.83rem 1.8rem; border-radius:99px; font-weight:600; font-size:0.95rem; border:2px solid rgba(0,0,0,0.15); cursor:pointer; transition:border-color var(--transition),color var(--transition),transform var(--transition); }
+    .btn-outline:hover { border-color:var(--red); color:var(--red); transform:translateY(-2px); }
+    .btn-cta { background:var(--gold); color:var(--dark); padding:1rem 2.5rem; border-radius:99px; font-weight:700; font-size:1rem; border:none; cursor:pointer; transition:transform var(--transition),box-shadow var(--transition); box-shadow:0 6px 24px rgba(0,0,0,0.25); display:inline-block; }
+    .btn-cta:hover { transform:translateY(-3px) scale(1.02); box-shadow:0 12px 32px rgba(0,0,0,0.35); }
+    .btn-cta:active { transform:scale(0.97); }
+
+    /* ── SECTION LABELS ── */
+    .section-label { text-align:center; font-size:0.8rem; font-weight:600; letter-spacing:0.15em; color:var(--gold); text-transform:uppercase; margin-bottom:0.75rem; }
+    .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3.5vw,2.8rem); font-weight:900; text-align:center; margin-bottom:3.5rem; line-height:1.2; }
+    .section-title em { color:var(--gold); font-style:normal; }
+
+    /* ── FEATURES ── */
+    #features { padding:6rem 5%; background:var(--dark); color:var(--white); }
+    .features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+    .feature-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:var(--radius); padding:2rem; transition:transform var(--transition),background var(--transition),box-shadow var(--transition); cursor:default; }
+    .feature-card:hover { transform:translateY(-6px); background:rgba(232,184,75,0.08); box-shadow:0 12px 40px rgba(232,184,75,0.1); }
+    .feature-icon { font-size:2.4rem; margin-bottom:1rem; }
+    .feature-title { font-weight:700; font-size:1.05rem; margin-bottom:0.5rem; }
+    .feature-desc { font-size:0.9rem; color:rgba(255,255,255,0.6); line-height:1.6; }
+
+    /* ── PRODUCT ── */
+    #product { padding:6rem 5%; }
+    .product-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+    .product-img-wrap { position:relative; border-radius:2rem; overflow:hidden; background:linear-gradient(135deg,#FFF0DC,#FFDAB0); display:flex; align-items:center; justify-content:center; min-height:380px; box-shadow:0 20px 60px rgba(200,16,46,0.12); }
+    .product-main-emoji { font-size:10rem; animation:float 3s ease-in-out infinite; }
+    .product-ribbon { position:absolute; top:1.5rem; right:1.5rem; background:var(--red); color:var(--white); font-weight:700; font-size:0.8rem; padding:0.4rem 0.9rem; border-radius:99px; }
+    .product-info h2 { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3vw,2.6rem); font-weight:900; line-height:1.15; }
+    .product-info h2 em { color:var(--red); font-style:normal; }
+    .product-info p { margin-top:1rem; color:var(--gray); line-height:1.75; font-size:0.95rem; }
+    .tags { margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:0.6rem; }
+    .tag { background:rgba(200,16,46,0.08); color:var(--red); padding:0.35rem 0.9rem; border-radius:99px; font-size:0.82rem; font-weight:600; border:1px solid rgba(200,16,46,0.2); }
+    .price-row { margin-top:2rem; display:flex; align-items:center; gap:1rem; }
+    .price { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:900; color:var(--red); }
+    .price-label { font-size:0.82rem; color:var(--gray); line-height:1.4; }
+
+    /* ── MENU ── */
+    #menu { padding:6rem 5%; background:var(--dark); color:var(--white); }
+    .menu-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1.5rem; margin-top:1rem; }
+    .menu-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:var(--radius); padding:2rem 1.5rem; text-align:center; cursor:pointer; transition:transform var(--transition),background var(--transition),border-color var(--transition); position:relative; overflow:hidden; }
+    .menu-card::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 0%,rgba(200,16,46,0.25),transparent 70%); opacity:0; transition:opacity var(--transition); }
+    .menu-card:hover { transform:translateY(-6px); border-color:rgba(232,184,75,0.3); }
+    .menu-card:hover::before { opacity:1; }
+    .menu-card.active { background:rgba(200,16,46,0.15); border-color:var(--red); }
+    .menu-emoji { font-size:3.5rem; margin-bottom:0.8rem; }
+    .menu-name { font-weight:700; font-size:1rem; margin-bottom:0.3rem; }
+    .menu-level { font-size:0.78rem; color:var(--gold); letter-spacing:0.05em; }
+    .spicy-meter { margin-top:0.6rem; display:flex; justify-content:center; gap:3px; }
+    .spicy-meter span { font-size:0.9rem; }
+
+    /* ── STEPS ── */
+    #cara-masak { padding:6rem 5%; }
+    .steps-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; position:relative; }
+    .steps-grid::before { content:''; position:absolute; top:2rem; left:calc(12.5% + 1rem); right:calc(12.5% + 1rem); height:2px; background:linear-gradient(to right,var(--red),var(--gold)); z-index:0; }
+    .step-card { text-align:center; padding:1.5rem 1rem; position:relative; z-index:1; }
+    .step-num { width:3.5rem; height:3.5rem; border-radius:50%; background:var(--red); color:var(--white); font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:900; display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; box-shadow:0 4px 16px rgba(200,16,46,0.35); transition:transform var(--transition); }
+    .step-card:hover .step-num { transform:scale(1.12) rotate(-5deg); }
+    .step-icon { font-size:2rem; margin-bottom:0.8rem; }
+    .step-title { font-weight:700; font-size:0.95rem; margin-bottom:0.4rem; }
+    .step-desc { font-size:0.85rem; color:var(--gray); line-height:1.5; }
+
+    /* ── REVIEWS ── */
+    #ulasan { padding:6rem 5%; background:linear-gradient(135deg,#1A0A00 0%,#2D0A00 100%); color:var(--white); }
+    .reviews-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+    .review-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:var(--radius); padding:1.8rem; transition:transform var(--transition); }
+    .review-card:hover { transform:translateY(-4px); }
+    .stars { color:var(--gold); font-size:1rem; margin-bottom:1rem; letter-spacing:2px; }
+    .review-text { font-size:0.92rem; line-height:1.7; color:rgba(255,255,255,0.8); margin-bottom:1.2rem; font-style:italic; }
+    .reviewer { display:flex; align-items:center; gap:0.8rem; }
+    .avatar { width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.2rem; background:rgba(200,16,46,0.2); }
+    .reviewer-name { font-weight:700; font-size:0.88rem; }
+    .reviewer-loc { font-size:0.78rem; color:rgba(255,255,255,0.45); }
+
+    /* ── CTA ── */
+    #order { padding:6rem 5%; text-align:center; }
+    .cta-box { background:linear-gradient(135deg,var(--red-dark) 0%,var(--red) 60%,#E84B4B 100%); border-radius:2rem; padding:4rem 2rem; position:relative; overflow:hidden; color:var(--white); }
+    .cta-box::before { content:'🍜'; position:absolute; font-size:15rem; right:-2rem; top:-2rem; opacity:0.08; line-height:1; }
+    .cta-box h2 { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,3rem); font-weight:900; margin-bottom:0.8rem; }
+    .cta-box p { opacity:0.85; font-size:1.05rem; margin-bottom:2rem; }
+
+    /* ── FOOTER ── */
+    footer { background:var(--dark); color:rgba(255,255,255,0.6); padding:3rem 5% 2rem; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:2.5rem; margin-bottom:2.5rem; }
+    .footer-brand p { font-size:0.88rem; margin-top:0.8rem; line-height:1.7; max-width:260px; }
+    .footer-col h4 { color:var(--white); font-size:0.9rem; font-weight:700; margin-bottom:1rem; }
+    .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:0.5rem; }
+    .footer-col ul a { font-size:0.85rem; transition:color var(--transition); }
+    .footer-col ul a:hover { color:var(--gold); }
+    .socials { display:flex; gap:0.7rem; margin-top:1rem; }
+    .social-icon { width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:center; font-size:1rem; transition:background var(--transition),transform var(--transition); cursor:pointer; }
+    .social-icon:hover { background:var(--red); transform:translateY(-2px); }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,0.08); padding-top:1.5rem; display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+    @keyframes floatBadge { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-8px) rotate(1deg)} }
+    @keyframes rotateBg { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+    @keyframes ripple { from{transform:scale(0);opacity:0.6} to{transform:scale(4);opacity:0} }
+    .reveal { opacity:0; transform:translateY(28px); transition:opacity 0.65s ease,transform 0.65s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .ripple-btn { position:relative; overflow:hidden; }
+    .ripple-btn .ripple-circle { position:absolute; border-radius:50%; background:rgba(255,255,255,0.3); pointer-events:none; animation:ripple 0.55s linear; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1024px) {
+      #hero { grid-template-columns:1fr; text-align:center; padding-top:100px; }
+      .hero-desc,.hero-cta,.hero-stats { margin-inline:auto; justify-content:center; }
+      .hero-img { order:-1; }
+      .features-grid { grid-template-columns:repeat(2,1fr); }
+      .product-grid { grid-template-columns:1fr; gap:2.5rem; }
+      .steps-grid { grid-template-columns:repeat(2,1fr); }
+      .steps-grid::before { display:none; }
+      .reviews-grid { grid-template-columns:repeat(2,1fr); }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+      .nav-links,.btn-nav { display:none; }
+      .hamburger { display:flex; }
+    }
+    @media(max-width:600px) {
+      .features-grid,.steps-grid,.reviews-grid { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr; }
+      .footer-bottom { flex-direction:column; gap:0.5rem; text-align:center; }
+      h1 { font-size:2.4rem; }
+      .menu-grid { grid-template-columns:repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">Indomie<span>®</span></div>
+  <ul class="nav-links">
+    <li><a href="#hero">Beranda</a></li>
+    <li><a href="#product">Produk</a></li>
+    <li><a href="#menu">Varian</a></li>
+    <li><a href="#cara-masak">Cara Masak</a></li>
+    <li><a href="#ulasan">Ulasan</a></li>
+  </ul>
+  <button class="btn-nav ripple-btn" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Pesan Sekarang</button>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero" onclick="closeMenu()">Beranda</a>
+  <a href="#product" onclick="closeMenu()">Produk</a>
+  <a href="#menu" onclick="closeMenu()">Varian</a>
+  <a href="#cara-masak" onclick="closeMenu()">Cara Masak</a>
+  <a href="#ulasan" onclick="closeMenu()">Ulasan</a>
+  <a href="#order" onclick="closeMenu()">Pesan Sekarang</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-badge"><span class="dot"></span>Edisi Spesial 2025</div>
+    <h1>Jumbo <em>Rendang</em><br>Cita Rasa<br><span class="gold">Nusantara</span></h1>
+    <p class="hero-desc">Indomie Goreng Jumbo Rendang – paduan bumbu rendang autentik yang kaya rempah dengan mi jumbo kenyal. Satu porsi, cukup buat yang lapar beneran!</p>
+    <div class="hero-cta">
+      <button class="btn-primary ripple-btn" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">🛒 Pesan Sekarang</button>
+      <button class="btn-outline" onclick="document.getElementById('product').scrollIntoView({behavior:'smooth'})">Lihat Detail →</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">50<span>jt+</span></div><div class="stat-label">Bungkus Terjual</div></div>
+      <div><div class="stat-num">4.9<span>⭐</span></div><div class="stat-label">Rating Pembeli</div></div>
+      <div><div class="stat-num">100<span>%</span></div><div class="stat-label">Bumbu Asli</div></div>
+    </div>
+  </div>
+  <div class="hero-img">
+    <div class="bowl-wrap">
+      <div class="bowl-bg"></div>
+      <div class="bowl-emoji">🍜</div>
+      <div class="badge-float b1"><span class="icon">🌶️</span><div><div style="font-size:0.75rem;font-weight:700;color:var(--red)">Pedas Level 3</div><div style="font-size:0.7rem;color:var(--gray)">Bumbu Rendang</div></div></div>
+      <div class="badge-float b2"><span class="icon">📦</span><div><div style="font-size:0.75rem;font-weight:700;color:var(--dark)">Porsi Jumbo</div><div style="font-size:0.7rem;color:var(--gray)">130g per sajian</div></div></div>
+      <div class="badge-float b3"><span class="icon">⚡</span><div><div style="font-size:0.75rem;font-weight:700;color:var(--dark)">3 Menit Saja</div><div style="font-size:0.7rem;color:var(--gray)">Siap disajikan</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <p class="section-label reveal">Keunggulan Produk</p>
+  <h2 class="section-title reveal">Kenapa <em>Indomie Jumbo Rendang?</em></h2>
+  <div class="features-grid reveal">
+    <div class="feature-card"><div class="feature-icon">🌿</div><div class="feature-title">Bumbu Rempah Asli</div><div class="feature-desc">Dibuat dari campuran rempah pilihan khas Minangkabau – sereh, lengkuas, dan santan pekat yang autentik.</div></div>
+    <div class="feature-card"><div class="feature-icon">🍝</div><div class="feature-title">Mi Jumbo Kenyal</div><div class="feature-desc">Ukuran mi 30% lebih besar dari mi biasa, teksturnya kenyal dan tidak mudah putus saat dimasak.</div></div>
+    <div class="feature-card"><div class="feature-icon">🔥</div><div class="feature-title">Pedas yang Nagih</div><div class="feature-desc">Level pedas yang pas – tidak terlalu mild, tidak terlalu ekstrem. Cocok untuk semua kalangan.</div></div>
+    <div class="feature-card"><div class="feature-icon">⚡</div><div class="feature-title">Masak 3 Menit</div><div class="feature-desc">Praktis banget! Cukup 3 menit, mi jumbo siap disantap. Sempurna untuk makan siang atau malam yang cepat.</div></div>
+    <div class="feature-card"><div class="feature-icon">💰</div><div class="feature-title">Harga Terjangkau</div><div class="feature-desc">Cuma Rp 5.000 per bungkus. Kenyang maksimal, kantong aman, rasa tidak mengecewakan.</div></div>
+    <div class="feature-card"><div class="feature-icon">🏆</div><div class="feature-title">Best Seller #1</div><div class="feature-desc">Produk terlaris versi pembeli setia Indomie. Lebih dari 50 juta bungkus telah terjual di seluruh Indonesia.</div></div>
+  </div>
+</section>
+
+<!-- PRODUCT DETAIL -->
+<section id="product">
+  <div class="product-grid reveal">
+    <div class="product-img-wrap">
+      <div class="product-main-emoji">🍜</div>
+      <div class="product-ribbon">🔥 Best Seller</div>
+    </div>
+    <div class="product-info">
+      <p class="section-label" style="text-align:left">Detail Produk</p>
+      <h2>Indomie Goreng <em>Jumbo Rendang</em></h2>
+      <p>Mi instan goreng dengan bumbu rendang istimewa. Setiap bungkus dilengkapi dengan: bumbu rendang, kecap manis, minyak sayur, bawang goreng kriuk, dan cabai bubuk. Rasakan kenikmatan rendang Padang dalam bentuk mi yang praktis!</p>
+      <div class="tags">
+        <span class="tag">🌶️ Rendang Flavour</span>
+        <span class="tag">🍝 Mi Goreng</span>
+        <span class="tag">📦 130g Jumbo</span>
+        <span class="tag">🇮🇩 Made in Indonesia</span>
+        <span class="tag">✅ Halal MUI</span>
+      </div>
+      <div class="price-row">
+        <div class="price">Rp 5.000</div>
+        <div class="price-label">per bungkus<br><span style="color:var(--red);font-size:0.78rem;font-weight:600">Hemat 10% jika beli 1 dus (40 pcs)</span></div>
+      </div>
+      <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap">
+        <button class="btn-primary ripple-btn" onclick="addToCart()">🛒 Tambah ke Keranjang</button>
+        <button class="btn-outline" onclick="showInfo()">ℹ️ Info Nutrisi</button>
+      </div>
+      <div id="toast" style="margin-top:1rem;padding:0.75rem 1.2rem;border-radius:12px;background:rgba(200,16,46,0.1);border:1px solid rgba(200,16,46,0.25);color:var(--red);font-weight:600;font-size:0.88rem;display:none;align-items:center;gap:0.5rem;">
+        <span id="toast-msg">Berhasil ditambahkan!</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU / VARIAN -->
+<section id="menu">
+  <p class="section-label reveal">Koleksi Varian</p>
+  <h2 class="section-title reveal">Pilih <em>Varian Favorit</em> Kamu</h2>
+  <div class="menu-grid reveal">
+    <div class="menu-card active" onclick="selectVariant(this)">
+      <div class="menu-emoji">🍜</div>
+      <div class="menu-name">Jumbo Rendang</div>
+      <div class="menu-level">Signature</div>
+      <div class="spicy-meter"><span>🌶️</span><span>🌶️</span><span>🌶️</span><span>🌶️</span><span style="opacity:0.3">🌶️</span></div>
+    </div>
+    <div class="menu-card" onclick="selectVariant(this)">
+      <div class="menu-emoji">🥩</div>
+      <div class="menu-name">Goreng Original</div>
+      <div class="menu-level">Classic</div>
+      <div class="spicy-meter"><span>🌶️</span><span>🌶️</span><span style="opacity:0.3">🌶️</span><span style="opacity:0.3">🌶️</span><span style="opacity:0.3">🌶️</span></div>
+    </div>
+    <div class="menu-card" onclick="selectVariant(this)">
+      <div class="menu-emoji">🍗</div>
+      <div class="menu-name">Ayam Spesial</div>
+      <div class="menu-level">Favorite</div>
+      <div class="spicy-meter"><span>🌶️</span><span>🌶️</span><span>🌶️</span><span style="opacity:0.3">🌶️</span><span style="opacity:0.3">🌶️</span></div>
+    </div>
+    <div class="menu-card" onclick="selectVariant(this)">
+      <div class="menu-emoji">🦐</div>
+      <div class="menu-name">Cabe Ijo Udang</div>
+      <div class="menu-level">Extra Pedas</div>
+      <div class="spicy-meter"><span>🌶️</span><span>🌶️</span><span>🌶️</span><span>🌶️</span><span>🌶️</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA MASAK -->
+<section id="cara-masak">
+  <p class="section-label reveal">Cara Penyajian</p>
+  <h2 class="section-title reveal" style="color:var(--dark)">Masak dalam <em style="color:var(--red)">3 Langkah Mudah</em></h2>
+  <div class="steps-grid reveal">
+    <div class="step-card"><div class="step-num">1</div><div class="step-icon">🫙</div><div class="step-title">Rebus Mi</div><div class="step-desc">Rebus 400ml air hingga mendidih, masukkan mi selama 3 menit. Aduk perlahan agar tidak lengket.</div></div>
+    <div class="step-card"><div class="step-num">2</div><div class="step-icon">🍽️</div><div class="step-title">Tiriskan</div><div class="step-desc">Tiriskan mi dari air rebusan. Sisakan sedikit air jika suka tekstur lebih lembut.</div></div>
+    <div class="step-card"><div class="step-num">3</div><div class="step-icon">🌶️</div><div class="step-title">Tambahkan Bumbu</div><div class="step-desc">Tuangkan semua bumbu – kecap, minyak, dan bumbu rendang – ke atas mi. Aduk rata sampai meresap.</div></div>
+    <div class="step-card"><div class="step-num">4</div><div class="step-icon">😋</div><div class="step-title">Sajikan & Nikmati!</div><div class="step-desc">Taburi bawang goreng di atas mi. Siap disantap! Bisa ditambah telur mata sapi biar makin mantap.</div></div>
+  </div>
+</section>
+
+<!-- ULASAN -->
+<section id="ulasan">
+  <p class="section-label reveal">Testimoni</p>
+  <h2 class="section-title reveal">Kata Mereka yang Sudah <em>Mencoba</em></h2>
+  <div class="reviews-grid reveal">
+    <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"Bumbu rendangnya kerasa banget! Ini beda dari mi instan biasa, benar-benar nagih. Udah beli 2 dus minggu ini haha."</p><div class="reviewer"><div class="avatar">😄</div><div><div class="reviewer-name">Rizky Pratama</div><div class="reviewer-loc">Bandung, Jawa Barat</div></div></div></div>
+    <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"Porsinya jumbo banget, kenyang lama. Enak dimakan pas hujan-hujan sambil nonton drakor. Recommended!"</p><div class="reviewer"><div class="avatar">🙋‍♀️</div><div><div class="reviewer-name">Sari Dewi</div><div class="reviewer-loc">Surabaya, Jawa Timur</div></div></div></div>
+    <div class="review-card"><div class="stars">★★★★☆</div><p class="review-text">"Enak, harga terjangkau. Pedas level 3-nya pas banget. Cuma harap ada versi ekstra pedas buat yang suka tantangan!"</p><div class="reviewer"><div class="avatar">🧑‍💻</div><div><div class="reviewer-name">Dimas Aryo</div><div class="reviewer-loc">Malang, Jawa Timur</div></div></div></div>
+  </div>
+</section>
+
+<!-- CTA ORDER -->
+<section id="order">
+  <div class="cta-box reveal">
+    <h2>Lapar? Yuk Pesan Sekarang! 🔥</h2>
+    <p>Gratis ongkir untuk pembelian minimum 1 dus (40 pcs). Dikirim ke seluruh Indonesia!</p>
+    <button class="btn-cta ripple-btn" onclick="handleOrder()">🛒 Pesan via WhatsApp</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:white">Indomie<span style="color:var(--gold)">®</span></div>
+      <p>Merek mi instan nomor 1 Indonesia. Menghadirkan cita rasa Nusantara yang lezat dalam setiap sajian.</p>
+      <div class="socials">
+        <div class="social-icon">📸</div>
+        <div class="social-icon">🎵</div>
+        <div class="social-icon">▶️</div>
+        <div class="social-icon">🐦</div>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Produk</h4><ul><li><a href="#menu">Mi Goreng</a></li><li><a href="#menu">Mi Kuah</a></li><li><a href="#menu">Varian Jumbo</a></li><li><a href="#menu">Edisi Spesial</a></li></ul></div>
+    <div class="footer-col"><h4>Informasi</h4><ul><li><a href="#">Tentang Kami</a></li><li><a href="#">Info Nutrisi</a></li><li><a href="#">Halal & Sertifikasi</a></li><li><a href="#">Karir</a></li></ul></div>
+    <div class="footer-col"><h4>Kontak</h4><ul><li><a href="#">📍 Jakarta, Indonesia</a></li><li><a href="#">📞 0800-1-INDOMIE</a></li><li><a href="#">✉️ info@indomie.com</a></li><li><a href="#">🕐 Senin–Jumat, 09.00–17.00</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 PT Indofood CBP Sukses Makmur Tbk. All rights reserved.</span>
+    <span>Made with ❤️ for LKPD Project – Kelas X RPL</span>
+  </div>
+</footer>
+
+<script>
+  /* Navbar scroll */
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  /* Mobile menu */
+  function toggleMenu() {
+    document.getElementById('hamburger').classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('hamburger').classList.remove('open');
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  /* Reveal on scroll */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* Ripple effect */
+  document.querySelectorAll('.ripple-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const r = document.createElement('span');
+      r.classList.add('ripple-circle');
+      const rect = this.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px;`;
+      this.appendChild(r);
+      r.addEventListener('animationend', () => r.remove());
+    });
+  });
+
+  /* Variant select */
+  function selectVariant(card) {
+    document.querySelectorAll('.menu-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+  }
+
+  /* Toast helper */
+  function showToast(msg, duration = 3000) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.style.display = 'flex';
+    clearTimeout(t._t);
+    t._t = setTimeout(() => t.style.display = 'none', duration);
+  }
+
+  function addToCart() { showToast('✅ Berhasil ditambahkan ke keranjang!'); }
+  function showInfo()   { showToast('ℹ️ Energi: 390 kkal | Protein: 8g | Karbohidrat: 60g | Lemak: 14g', 4500); }
+  function handleOrder(){ alert('🛒 Terima kasih! Anda akan diarahkan ke WhatsApp untuk konfirmasi pesanan.'); }
+</script>
+</body>
+</html>
